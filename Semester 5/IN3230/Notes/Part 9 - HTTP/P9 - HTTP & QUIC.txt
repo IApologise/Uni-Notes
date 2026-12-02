@@ -1,0 +1,88 @@
+--- Introduction to World Wide Web ---
+World Wide Web (WWW) is a distributed collection of resources, connected via internet (a global network)
+and accessed using collection of these 4 technologies:
+1. HyperText Markup Language (HTML) - A textual format to represent hypertext documents.
+2. HyperText Transfer Protocol (HTTP) - A protocol to exchange HTML documents and such.
+3. Web Server - Process that stores and provides access to HTML webpages.
+4. Web Client - Process that sends HTTP requests to servers and renders the HTML response.
+These days it might not be just HTML or HTTP, but both are still the most popular choices.
+
+
+
+--- Introduction to HTTP ---
+HTTP is an application layer protocol which, as mentioned before, "exchanges HTML documents and such".
+Servers must be listening on ports 80 (HTTP) or 443 (HTTPS), and the delivery runs on TCP for HTTP versions
+2.0 and below. 3.0 which is the newest one uses QUIC. The requests are Stateless, meaning that the requests
+aren't dependent on any previous ones, nor are they connected in any meaningful way. However, they are not
+sessionless due to HTTP Cookies which may retain client infromation and actions made during previous requests.
+So, HTTP requests themselves don't retain any prior information nor do they need any, but the previous states
+may optionally be given using a Cookie and it is the server's job to retain all that older info and relate it
+to the newer ones. HTTP also specifies what GET, POST, and codes such as 404 mean.
+
+There were 5 HTTP releases over all its years:
+1. HTTP/0.9 - Extremely simple requests such as "GET /my-page.html" which would be sent to the server you
+   already established a TCP connection with. After that the server would either return the HTML and other
+   relevant data, or it won't... In the end, both would terminate the TCP connection afterwards. In total
+   it would take 2 * RTT + Transmission Time to get the data: 1 RTT for TCP, and 1 RTT for HTTP.
+
+2. HTTP/1.0 - HTTP versions used now have to be specified for clarity. Servers now may return error codes in
+   case something went wrong. Additional information may be specified, e.g. a domain name allowing for more
+   than one server with a different domain to be hosted on a single device, cookies, etc. Lastly, not just
+   HTML files (e.g. a text file) may be requested by the client and sent by the server.
+
+3. HTTP/1.1 - Whenever a client requests an HTML document over HTTP from a server, that HTML might have been
+   linked to other files such as CSS, JavaScript, images, videos, fonts, etc. all of which automatically
+   cause more requests over HTTP, specifically on those linked files from the web server. So in older
+   webpages everything would load sequentially, though the way to get around that was to just start out
+   with multiple TCP connections which is what browsers did lol. Before HTTP/1.1 it would take an additional
+   RTT due to TCP connection establishment, but with HTTP/1.1 once the data is received from the server the
+   connection persists. So, No need for TCP's slow start (Transmission Time of next HTTP requests takes less
+   time), and no need for a new TCP handshake (1 less RTT). In addition to that, pipelining was added, which
+   allowed for multiple requests at once without the need to wait for a reply. Though there still was the
+   issue called Head-Of-Line Blocking (HOL Blocking) which is basically that the data still had to arrive
+   in order, which was an issue during packet loss. So in reality it stayed the way it was in HTTP/1.0 even
+   after HTTP/1.1's pipelining and persistent connections updates. Though recall the issues that multiple TCP
+   connections cause since they don't communicate with each other. All start at slow start, fight over
+   network resources between themselves, and take up device resources due to logic and management, and take
+   up extra ports (though this one isn't really an issue unless many devices do that through one router).
+
+4. HTTP/2.0 - First and foremost, pipelining got multiplexed, meaning that it now works just like the multi
+   TCP trick I mentioned before did, but this time using just one TCP connection, thus negating all of the
+   strategy's disadvantages. Technically, this method is not any faster than the HTTP/1.1's pipelining,
+   nor is it slower. It just prioritizes loading small stuff first basically allowing for a functional
+   website before any epic images, gifs, and especially videos need to be loaded. TCP's cwnd and HOL Blocking
+   is still a limit though just how it was in HTTP/1.1 (which I forgot to mention). Anyways, here is how
+   multiplexing is done over a single TCP connection: The way it worked is that the application would request
+   the image's data or something and the server would start sending that first until it finished, then move
+   on to the next request. Now it works by context-switching between all the requests equally. Though the
+   application now must divide the messasge it wants into smaller frames, give them an ID to reassemble them
+   once the data arrives, and request those frames instead of the whole message which it then assembles
+   itself using those IDs in order instead of relying on TCP to do that. HTTP level HOL Blocking fixed, but
+   TCP HOL Blocking still remains... P.S. Streams can be prioritized via weights, but idk why we'd need that.
+   
+   Next, Server Push gets introduced. Basically whenever client requests a webpage it first requests its
+   HTML contents. The server knows that this HTML content links to a CSS but the client doesn't, hence the
+   client didn't request its CSS yet. So, the server sends the CSS too assuming that the client will request
+   it. Though apparently it was recently deprecated because too complex and unpredictable for little return.
+   
+   Lastly we got HPACK which is basically just compressing the HTTP Header. Both the server and the client
+   have a map which keeps track of the indexes and their HTTP Header representations. This map is predefined
+   by the HPACK and is standardized. So when an HTTP Header is to be used, an index is sent instead of the
+   literal "GET" string (just an example). When it comes to custom header information, that is sent in
+   string form first, and then gets added to the HPACK map. The index number for that string value is simply
+   the largest index number + 1 which is also standardized (default HPACK's map contains 61 indexes already
+   starting from 1 up to and including 61, so the next dynamic entry is 62+).
+
+5. HTTP/3.0 - We abandon TCP here and use QUIC instead (runs over UDP). QUIC is encrypted, and is reliable.
+   It also supports multiplexing via streams which is what HTTP/2.0 is doing. However, it does not guarantee
+   total ordering, it only does within a stream (HTTP/2.0 creates a stream for each message that it splits,
+   and each stream only contains that message's frames, it then requests frame per stream in RR order). So
+   now the TCP's HOL Blocking is also fixed, but the QUIC's per stream HOL Blocking still exists. The
+   HTTP/2.0 no longer has to divide the messagea though nor to reassemble it. QUIC also has connection
+   level congestion control and both connection and per stream levels of flow control, so it is very similar
+   to the TCP actually. QUIC also integrates the TLS 1.3 (which is its security part) which had to be
+   done separately after the TCP. Since it is integrated into QUIC we can do 1RTT and even 0RTT handshakes!
+   It is explained briefly here, but it also is in more detail in IN3210. Lastly, QUIC has Connection ID in
+   its Header which allows to switch between Wi-Fis, Cellulars, Ethernet, etc. without having to restart
+   the connection, saving a lot of time and complexity on sync too. This is called Connection Mitigation.
+   We also got QPACK instead of HPACK. Also, QUIC uses CUBIC/BBR for congestion control.

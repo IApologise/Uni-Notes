@@ -1,0 +1,209 @@
+--- Introduction to Cloud Computing ---
+Cloud computing is basically renting computing power instead of having to buy servers and such yourself to
+host your website for example. With cloud computing you'd just go to a provider who would rent you their
+servers instead of you having to get some yourself.
+
+The resources should be available on demand, and interactible via network (usually the internet). So,
+provisioning must be done, which is a process of preparing and reserving those resources for use. Managing
+the server might be partially your job, but the physical infrastructure is always managed by the provider.
+
+Cloud computing between the provider and the customer is established using these 3 core principles:
+1. Utility Computing (UC) & Billing System (BS) - UC is basically a system that tracks how much and which
+   types of provider's resources your system has used, such as compute, storage, etc. Then BS calculates
+   how much must be paid according to the SLA (explained below).
+   
+   Here is what I find funny about all this: If provider optimizes its servers then the customers now have
+   to pay less since they use less compute. Thus provider uses money for optimization which causes it to
+   lower its income from billing customers. So, I am guessing that either the providers bill differently
+   using some other metric, or they take the L to simply stay competitive and retain/gain customers.
+
+2. Service Oriented Architecture (SOA) - This is just a way to categorize software's components such as
+   customer ordering, payment & its options, product database, user authorization, etc. each of which is
+   simply an API that the customer applications could be built on.
+   
+   There is also Multi-Tenancy which is a system that runs the same application (API?) on many similar
+   customers with the only difference being that each one has its own database and settings available
+   for change by the customer. For instace, schools using same app with their students in their DBs and
+   own settings (not sure what those could be honestly).
+
+3. Service Level Agreement (SLA) - SLAs were described in the Part 6 - MPLS, but here is a brief reminder:
+   It is basically an agreement between the customer and the provider specifying certain services and to
+   which extent they apply, such as available throughput, uptime, security, etc.
+
+In addition to that, the cloud computing system must have:
+Manageability - The monitoring, configuration, administration, and control of the cloud systems & resources.
+And Interoperability - The ability of different systems, components, or services to work and communicate
+with each other through compatible interfaces and conventions.
+
+
+--- Some Concepts & Terminologies ---
+Explaining different types of metrics:
+1. Scalability - How well expanding the system's components in a linear way improve its workload performance.
+
+2. Elasticity - How well does the system respond to fluctuations in demand. For instance, an elastic systsem
+   may not slow down during high demand in the day due to low demand during the night. Technically this does
+   require the whole infrastructure do be able to handle high demand found during the day at all times, but
+   the provider's servers are likely being utilized by others at night or simply paused during the night and
+   have a higher price if one wants its applications to be available during the day to accomodate the need
+   of its infrastructure being so large during these times.
+   
+   When it comes to provisioning, that is where elasticity is important because there are 2 types of it:
+   1. Static Provisioning - The amount of resources allocated is capped to some constant. If the high demand
+      during the day is too much to handle, then we have underprovisioned. But during the night, we have too
+      much resources available and all of it isn't being utilized, and we pay for much of that still. That
+      is when we overprovision. 
+
+   2. Dynamic Provisioning - The core issue with Static Provisioning is that demand changes over time.
+      ideally we'd want to reserve as much resources as we actually need at the moment. This is doable if
+      some provider has a system for it and you aren't its only customer becaues then the provider has
+      exactly the same issue. And if everyone needs resources during similar times then we also got that
+      exact same issue still.
+
+3. Availability - How much of the time spent the app is reachable and may respond to user's requests. This
+   For instance, 99.999% is very much desired by all the applications which is almost 5 minutes and 16
+   seconds of downtime per year. For instance, the GitHub Webpage has had just 99.98% uptime in 90 days.
+
+4. Readebility - This is an important distinction from Availability. An application may be online, be pinged,
+   etc. but not respond or work properly, i.e. as intended. Readebility is the time spent in which the app
+   does work as intended, which is always below Availability (unless it is intended to never respond lol).
+
+Explaining system's Layering, i.e. splitting the system's access and responsibility into multiple parts:
+1. Hardware - Found at the lowest level. It's only restrictions are bound by its atchitecture and physics.
+2. Operating Systems - Above hardware which utilizes its functionality based on what it provides physically
+   refered to as Instruction Set Architecture (ISA).
+3. Libraries - Above OSes which don't have direct access to the hardware and are bound by what the OS
+   provides called Application Binary Interface (ABI).
+4. Application - Lastly, applications utilize and may be built on top of some of the libraries. Whenever
+   an app chooses to use a library the function utilization is done via Application Programming Interface
+   (API) that the library provides.
+
+Explaining Virtual Machines (VMs):
+Firstly, a Hypervisor (aka. VMM - application managing the VMs) works by multiplexing the compute power,
+aggregating the physical & virtual storage, and emulating a different system such as an another OS as if
+being on a genuine device and not in a Virtual Machine. A VM is thus an an emulation of an OS runned on a
+device. Everything inside it has not access to the outside (or at least shouldn't), and must act as if it is
+the device itself (potentially spoofing some of the details). VMs allow for testing different applications
+and their portability on different OSes and potentially on different Hardware as well.
+
+
+
+--- Fault Tolerance, Resilience, & Security Performance ---
+Fault Tolerance is basically asking "How long can, and even if the system can work if this component fails?".
+A Single Point Of Failure (SPOF) is that component the system can't work without. One solution to this
+problem could be redundancy, which is the act of simply having backup components in reserve readily
+available in case something goes wrong. This reminds me of the recently famous event that happened
+approximately at October 14th 2026 where all planes in the USA had to land asap and all that haven't been
+up yet had been canceled because some server responsible for the communication between the towers and the
+pilots had failed without there being a backup. Not because the IT department wasn't competent, but due to
+a long chain of corruption.
+
+Resilience is basically asking "What happens if the system fails?". Fault Tolerance system may help to keep
+the application and user experience to a similar level, and that is what the resilience looks at when
+evaluating whether it actually can, and whether we have a plan for when it fails such as a quick fix.
+A quick note on all of those is that they aren't just about the physical world, but also the digital. For
+example, database corruption which may be affecting the account authorization service.
+
+The two examples given before (the server failure & the account authorization) are quite critical to the
+application's performance and may be considered SPOFs (especially if there is no redundancy). Disaster
+Recovery are plans on exactly how one may recover from big events like these which cause major disasters.
+For instance, a power outage may be batteled by having what's called an Uninterruptable Power Supply (UPS
+which may provide backup power so that the system's components may at least be shut down safely.
+
+It's also important to point out the distinction between Backups and Replication. Backups are checkpoints
+which we use to recover a system. Replications are not meant to help recover the system, but to substitute
+it in case it has failed. Replications buy time to recover from system failures, Backups help recover it.
+
+Cloud Security is also important and must follow these 3 core principles:
+1. Data Protection - Imagine that a website developed by the customer hosted on provider's servers gets
+   hacked. It now may also gain access to other applications on that hacked server and their user data. So,
+   the provider must also think about security, which in this case needs segregation. This is especially
+   important during Multi-Tenancy.
+
+2. Application Security - Applications must also be verified to be secure. Beacuse why would one want to
+   host a malware on their server putting other processes at risk? It is different from Data Protection in
+   the sense that it only considers this application's security and not some other's.
+
+3. Privacy - Authorized users may access their data only. This is different from Application Security in a
+   sense that Privacy is a focus on internal attacks such as users having access to each other's private
+   data, whilst Application Security's focus is on external attacks from unauthorized users.
+
+
+
+--- Implementations & Optimizations ---
+This is important not just for cloud computing, and here are some of the optimizations that help a lot here:
+1. Parallel Computing - Because the server may host multiple separate processes we can easily utilize
+   multiple CPU cores. And the application itself may be divided into multiple independent processes. There
+   are 4 independent levels of parallelism's granularity:
+   1. Task-Level - Independent data is being processed simultaneously across multiple cores.
+   2. Data-Level - Data that needs to be processed using the same operation bunched up together into one.
+   3. Instruction-Level - Multiple independent assembly (or some other CPU's level) instructions are
+      executed simulatenously (reminder to IN1020).
+   4. Bit-Level - Idenetical operations on large bit sizes are limited by CPU register's bit-width and must
+      be separated. Increasing that width would increase the speed. E.g. working on two Char datatypes vs a
+      single Short datatype which is logically separated as if it contains two Chars (assuming Short fits
+      into the CPU's register, otherwise we'd need to increase the bit-width).
+
+2. Load Balancing - Imagine you have multiple servers all of which host some application. One server is in
+   city Oslo, and one is in some town Gauldal. Oslo has more inhabitants and so more customers will be
+   visiting from there, and so the DNS will forward to the Oslo server whilst the one at Gauldal is likely
+   to stay relatively unused. If the server at Oslo can't handle its users it will start slowing down and
+   eventually fail to process requests, and that is when the Load Balancer comes in. Instead of DNS
+   forwarding to one and the same server it forwards to a Load Balancer which redirects a portion to the
+   server located at Gauldal.
+
+3. Job Scheduling - Decides when and where the jobs should run. Not much is mentioned about it...
+
+Then there is the matter of accessibility, which is all about making the service available to as many as
+possible. Portability is a specific type of accessibility focusing on different types of devices, locations,
+and changing conditions (not on any permanent ones like physical or mental disabilities). When it comes
+to portability, Uniform Access (AC) is about how cloud may be accessed from different operating systems and
+devices without requiring a "separate solution". This also includes web browsers. Sometimes accessing an
+app may require lots of local computing power, that is also where cloud computing may come in and help
+with that. Such devices that rely on cloud for compute are called Thin Clients (TCs).
+
+All in all, cloud computing may reduce the CAPital EXpenditure (CAPEX) which means clients won't need to
+spend money on acquiring/improving assets such as their own network infrastructure. Instead they host on
+existing infrastructure. Since that infrastructure is managed for many and by many, it is likely to be
+better anyways and way more sophisticated than what one could have done by themselves anyways. Due to good
+scaling and uniform optimizations it also gets cheaper that way. Also, as mentioned before, due to
+provision, sharing resources with others via that provider does benefit both sides.
+
+
+
+--- Cloud Service & Deployment Models ---
+When it comes to what services the provider may provide the client with, we got these 3:
+1. Infrastructure as a Service (IaaS) - Here you are given full control over the device's resources and
+   must manage them yourself. You choose the OS, and what the device's job will be, including which app
+   it will be running. The network however is something you may only configure, such as the firewall.
+   Network is part of the physical layer which the provider manages, which also includes device's hardware.
+   
+   NREC which we used in this course is what this is. I am given a choice, namely what OS I may use, and
+   what resources I want to have allocated to that VM, which is what I likely had since having this many
+   choices without using a VM and having devices with those stats would be crazy.
+
+2. Platform as a Service (PaaS) - Here you may not choose the OS, and may have some applications and
+   libraries pre-installed. Though you may still choose to delete them and decide exactly which apps may or
+   may not run on the device.
+   
+   The UiO's ifi machines that I remotely was connecting to before is an example of PaaS. The only
+   difference between it and the Iaas practically is the freedom of resource allocation and choice of OS.
+
+3. Software as a Service (SaaS) - You request an application which the provider offers as a service and
+   hosts it on its own machines. Then, all you get are some of the user-specific configurations over that
+   application. Often times those are accessed as web pages via browsers. Gmail, Google Docs, those are
+   some of the examples of SaaSes.
+   
+   There are Web Portals which are interfaces that bring multiple services together in a consisdent way,
+   such as the UiO's portal called Mine Studier. To be honest the definition is quite fuzzy to me.
+
+When it comes to the deployment models, which is about who the provider's target audience is, we got these 4:
+1. Public - This is the infrastructure that is available to the general public or a large industry.
+2. Private - Infrastructure that is made by the organization for the organization and for its own purposes.
+   It could be physically managed by some third-party provider still, but it is considered private if it
+   only uses its resources for that organization.
+3. Community - Is the infrastructure that is similar to private, but allows for multiple few selected
+   organisations with common interests & concerns to share the server resources.
+4. Hybrid - Whenever two or more of the deployment models above are combined in some way or form. For
+   intance during Cloud Bursting, which is when the workload exceedes its capacity and must utilize another
+   cloud's resources, such as a private infrastructure getting overwhelmed so it starts using some of the
+   public infrastructure to help with the high workload.

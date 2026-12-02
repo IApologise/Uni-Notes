@@ -1,0 +1,43 @@
+--- The Way It All Is ---
+UiO has the following:
+1. An IT Department (USIT) whose leader is Gard Thomassen
+2. An IT Infrastructure (ITI) whose leader is Kjetil Kirkebø
+
+The 3 core principles that they follow are:
+1. Speed - Have not just enough bandwidth but much more than enough. 
+2. Stability - Double of everything such as electricity, links, locations, etc.
+3. Cheapness - No need to buy the best that is most expensive at all times.
+
+List of available networks one may connect to:
+1. Eduroam    2. Conferences    3. Uioguest    4. Nettbrett    5. Ivbguest
+I don't know exactly what each one does, especially the Ivbguest.
+
+UiO doesn't do everything on its own, it has providers. Though I do want to point out that they have cables
+spanning kilometers in length (probably to set up a WAN between their institutes) which span across Oslo
+and some of its official wires. UiO's provider is Sikt which is responsible for connections within Norway.
+Sikt's provider is Nordunet responsible for all the Nordic and some of the Baltic countries. Nordunet's
+provider is Geant responsible for most of the Europe.
+
+An Internet Exchange Point (IXP) is when ISPs exchange the traffic between their networks. When it is done
+in Norway specifically we call that NXP (Norwegian Internet Exchange).
+
+
+
+--- IETF & IEEE ---
+Internet Engineering Task Force (IETF) - A non-profit organisation whose goal is to improve the internet. It
+only creates standards that most simply implement and follow, but in no way is anyone required to nor do they
+control that everything is indeed implemented and in a way that it should be. It gets hosted 3 times a year,
+once in spring, summer, and fall, each one lasting a week. Anyone may join the IETF meeting, some are paid to, but I am not sure if actually anyone can no matter what. At the end, RFCs are published which are
+technical documentations on protocols and such, not necessarily the implementations though, but often
+suggestions are given. They specifically point out and distinguish the meaning between the words MUST,
+SHOULD, and MAY that thye use in their RFC documents, though they are sometimes using synonyms instead.
+
+Institute for Electrical and Electronics Engineers (IEEE) - A non-profit organisation whose goal is to
+improve the devices. The goal is to make all tech devices to be able to communicate with each other without
+any complications and be compatible with each other. It is very similar to the IETF, but the thing it is
+working on is different and by people with different background from those that work on IETF. It isn't
+specified when meetings happen, if they do or if they just employ people, etc. At the end IEEEs with codes
+are published which hold the specifications, though here only IEEE 802 series are relevant which are about
+the devices working with the internet such as APs, Routers, Switches, Ethernet Cables, etc. It is basically
+just the physical layer that those guys specify. The type, order, and what sections of 0s and 1s mean are
+the IETF's job to standardize.
