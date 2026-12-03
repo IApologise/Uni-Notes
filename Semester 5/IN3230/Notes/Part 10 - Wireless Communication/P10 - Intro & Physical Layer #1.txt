@@ -1,0 +1,157 @@
+--- Why Wireless Communication ---
+The advantages are obvious, it is the freedom from wires and the cost of installing them, but it requires its
+own infrastructure and devices to work, and comes with its own advantages, disadvantages, and problems:
+A. Advantages: Lower cost, connects multiple devices, higher device positioning freedom.
+B. Disadvantages: Slower, worse scaling, lower range which gets worse with obstacles.
+
+
+
+--- Electromagnetic Waves (EMs) ---
+In general, wireless communication is being transfered via electromagnetic waves of different frequencies
+causing higher max range at the cost of lower max bandwidth. Though that tradeoff isn't definitive and might
+be determined by other limitations. A radio transmitter generates the electromagnetic wave based on bits
+using the frequency specified in Hz (essentially encoding data), and the receiver antenna listens on that
+chosen approximate frequency range (called a channel). The receiver decodes the waves back into bits
+representing the original message. Also, recall from highschool that λ = c / f where f is the frequency
+measured in Hertz (Hz), c is the speed of light in the vacuum, and λ is the electromagnetic wave's length,
+aka. just wavelength.
+
+The antenna listens for an approximate wavelength due to universe expansion, innacuracies, attenuation, etc.
+Due to attenuation which is when the signal gets absorbed and re-emitted when tarveling through a medium, as
+well as due to scattering from obstacles and spreading over an area. The higher the frequency the faster it
+attenuates. Because the wave may bounce and thus merge with its own different parts (even slightly when
+traveling across a medium) it makes it harder to decode the waves with certainty. This is called Multipath
+Propagation. Other sources of electromagnetic waves contribute to the confusion and the difficulty. That is
+called Interference and is what the signa jammers do, they broadcast waves with different targeted amplitudes
+across the multitude of targeted wavelength. This is exactly why checksum is needed.
+
+
+
+--- Modulation & Demodulation ---
+Overall, radio transmission starts with information gathering such as capturing our voice for example, or
+our click and key press patterns. Transducer interprets these signals mentioned before into electrical
+signals (1s and 0s inside our devices). Those are stored and processed through electronic devices. Later,
+when the data is to be sent over a radio channel, the electric signal is turned into an electromagnetic wave
+using a Transmitter and sent on its way. A similar process is also done in reverse, but requires a Receiver
+which listens for signals and decodes them instead, and in case of voice also requires headphones which act
+as a Transducer from electrical signal to sound signal.
+
+Transducers are a broad term, which is basically anything that transforms one type of energy into another,
+such as sound waves into electricity, and vice versa. A transmitter uses some kind of information bearing
+signal to modify a Carrier Wave, which is the definition of a Modulator. A Carrier Wave is an EM wave that
+encodes the data. The encoding is done by changing the wave's parameters in: s(t) = A * cos(2π * f * t + φ)
+1. Amplitude (A) - The height between the wave's peak (s'(t) = 0) and its center (s(t) = 0).
+2. Frequency (f) - Number of cycles per second (Hz), calculated via speed over length: f = c / λ.
+3. Phase (φ) - Wave's offset. Important during intersections creating peaks, pits, merging, and canceling.
+4. Time (t) - Used to plot the wave accross different time stamps, not really a variable we can control.
+
+Modulators may change the outgoing EM wave's A, f, and φ, all of which could be used as a way to encode
+data, and all of those could be used together to represent a whole series of bits at once.
+1. Amplitude Modulator (AM) - Encodes data via amplitude.
+2. Frequency Modulator (FM) - Encodes data via frequency. Used alone in Bluetooth.
+3. Phase Modulator (PM) - Encodes data via phase. Used together with AM in WiFi.
+
+There are 2 types of Modulators, Analog and Digital. In analog modulators the measured electrical voltage
+is directly determening the EM wave's amplitude/frequency/phase (could be multiple of those at once), whilst
+in the digital modulators the electrical voltage determines what chosen amplitude/frequency/phase
+combination out of a list of available ones that the digital modulator may produce is to be transmitted.
+The difference is the smoothness and the freedom. Digital has underlying logic limiting the available
+phases, whilst the analog doesn't even bother.
+
+Whenever receivers decode the EM wave, because multiple phase shifts, amplitude heights, and frequencies
+could be used, a single read (refered to as a Symbol) can represent a series of bits. A single symbol often
+has 2, 4, 8, 16, or some other factor of 2 combinations. It could have 1, 3, 6, and any other number, but it
+wouldn't be useful since there are no half-bits. The rate that the symbols are transmitted at per second is
+called a "baut". For reference, the rate at which bits are transmitted per second is in "bps".
+
+These are the different modulating protocols whose symbols carry different number of bits:
+1. Binary Amplitude/Frequency/Phase Shift Keying (BA/F/PSK) - It uses one of the three modulation types
+   alone to encode the data. With phase shift there is a step of π. Thus, a single symbol carries 1 bit of
+   data, with a phase of either 0 or π (it wraps around at 2π, like a modulo of 2π). With frequency shift it
+   is not clear exactly by how much we shift, and neither is it when we amplitude shift. It is also the
+   easiest to differentiate due to there being the least possible collapses.
+
+2. Quadrature Phase Shift Keyeing (QPSK) - It is a PSK with 4 options having a step of π/2. Thus, a single
+   symbol carries 2 bits of data. This basically makes the bandwidth twice as fast, if we ignore the
+   additional complexity that might come with it, if it even matters that is because I don't know...
+
+3. Quadranture Amplitude Modulation (QAM) - Combines both ASK and QPSK to create 16 possible collapsing
+   points, where now a single symbol carries 4 bits of data. Imagine a plot with x and y coordinates where
+   we got a circle. QAM utilizes amplitude to control the radius, and phase to control the angle, and the
+   collapsing option resides on that point. The amplitudes and phases are chosen in a way that minimizes
+   the distance between all points making it as easy to differentiate one from another as possible. Since
+   my explanation is hard to imagine here is a screenshot: "Quadranture Amplitude Modulation.png".
+
+In theory we could build any type of modulation with any number of combinations, but not all are practical.
+That is because the more options there are the higher are the odds of it being misinterpreted when read by
+the receiver since slight errors might change the amplitude, frequency, and phase slightly over time. None
+the less, those types of transmitter & receiver pairs are called M-Ary Modulations where M is the number
+of collapses there are, often given names of the designs they extend such as 16-QAM, 16-PSK, 16-APSK, etc.
+
+
+
+--- Multiplexing & Demultiplexing ---
+What happens if two devices use modulator/demoulator pairs that use the same frequency close to each other?
+The result is that both demodulators receive a mix of both EM's devices unable to recognize whose which.
+There are 4 solutions given in the lecture presentations:
+1. Frequency Division Multiple Access (FDMA) - Devices transmit Em waves at the specified frequencies.
+
+2. Time Division Multiple Access (TDMA) - Devices transmit EM waves during the specified time intervals.
+
+3. Code Division Multiple Access (CDMA) - Devices have an identifier they use during modulation to
+   differentiate from other devices. This modulation process encodes the ID and the data across multiple
+   symbols, thus lower max bandwidth. When demodulator receives the data from all EM waves simultaneously,
+   it first attempts to identify the start & end of each sequence of symbols (not explained how). Once that
+   is done, it sums up each symbol by column from other's symbol sequences into a single total symbol
+   sequence. Later when it wants to demultiplex a specific device's symbol sequence it applies the dot
+   product on it and the total summed up version. It is important to note that the ID values are assigned
+   to each device such that when summed up with other device's values they cancel out. The result is that
+   device's single symbol, and that can be done to demultiplex everyone's symbols at once, simply repeat
+   the dot product for each one. The drawback is that it requires a whole sequence of symbols to be
+   transmitted for a single symbol of data.
+
+4. Orthogonal Frequency Division Multiple Access (OFDMA) - Carriers are chosen so that they are orthogonal,
+   e.g. ∫ s1(t) * s2(t) dt = 0 over some specified time interval T. Then each device gets its own frequency
+   that may overlap with the rest. The available frequencies are apart by Δf = 1 / T. Using Fast Fourier
+   Transforms (FFT) we may then demultiplex them. It's like FDMA but better?
+
+
+
+--- Impact on Higher Layers ---
+TCP and UDP also run over wireless communication, but because wireless is much more lossy there is likely to
+be more packet loss or delay due to some bit-errors. TCP and QUIC are both affected too since they treat
+packet loss as a sign of congestion. Lastly, wireless connections all run over one and the same medium,
+which makes it hard to make it fast, i.e. have high bandwidth. The way these modulators over wireless work
+also slows it all down.
+
+
+
+--- Advanced Multiplexing & Demultiplexing ---
+There are 3 advanced systems that are better than what was explained before, but they are quite complicated
+so we won't go in depth on how they work and why:
+1. Multiple Input Multiple Output (MIMO) - Ever seen routers with multiple antennas? Well those use MIMO
+   which both transmits and receives data from multiple points. This is quite difficult to pull off, but
+   they are "intelligently coded", so that's that. It also takes advantage of the multipath by having its
+   antennas spaced out far enough from each other to register this and combines those using some algorithm
+   to sort out the multiple signals.
+   
+   MIMO is a specific type where both modulator and demodulator have multiple antennas for this. SISO is
+   what we've been looking at this whole time where a single modulator transmits from a single point, and
+   a single demodulator has only one antenna to pick up the signal from. MISO is when modulator transmits
+   from multiple points, and SIMO is when a transmiter has multiple antennas to receive from. If your device
+   has a single transmitter, but your router has multiple antennas, then it is a SIMO. And if your device
+   has a single receiver, but your router has multiple transmitters, then it is MISO.
+   
+   MIMO transmitters don't necessarily have to send the same data, here are 2 types of MIMO:
+   1. Space Time Transmit Diversity (STTD) - Both transmit same EM waves improving the Signal to Noise Ratio
+      (SNR). Very useful when one needs to support more devices (assuming they got multiple antennas).
+   2. Spatial Multiplexing (SM) - Each transmitter sends different data effectively parallelizing. All it
+      does is improve bandwidth, it doesn't really help with the noise, infact it contributes more to it.
+
+2. Beamforming - It is a way to direct the signal transmission. The antennas are combined in such a way that
+   signals at particular angles get constructive interference while others get destructive interference. The
+   improvements can be seen anywhere between 1.4x and 4x, walls & reflections remain the greatest obstacle.
+
+3. mmWave - It is basically the usage of higher frequencies. This creates a problem of attenuation, but that
+   is where Beamforming comes in which helps with this issue, though direct line of sight is still needed.
+   Typical frequencies are 60 GHz, (57 GHz - 71 GHz range). The range without Beamforming is around 5 meters.

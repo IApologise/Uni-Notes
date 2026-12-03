@@ -1,0 +1,21 @@
+--- Short Range Wireless Systems ---
+Let's start with WiFi which was actually a brand before everyone started treating is a general term for
+wireless internet. Demodulators that listen on WiFi channel are called Access Points (APs), and those are
+connected to routers via wires. There are also Wireless Repeaters (WRs) which act like APs but are wireless
+themselves, essentially echoing the received signal to and back from the router.
+
+A Basic Service Set (BSS) a local wireless communication spot defined by a single AP, and devices connected
+to that AP are in that BSS zone. It's like what LAN is to Routers, but for wireless networks, where LAN is
+the BSS in this case, and the Router is the AP.
+
+ad hoc mode
+
+
+
+There are many types of wireless connections, each one having its own applications and use cases:
+1. WiFi - 
+2. Bluetooth - 
+3. Cellular - 
+4. LoRaWan - 
+5. LTE - 
+6. NB-IoT - 
